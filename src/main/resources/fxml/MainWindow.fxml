@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sqlrunner.gui.MainController"
+            stylesheets="@../css/style.css">
+
+    <top>
+        <VBox spacing="10" styleClass="header-section">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="SQL Script Runner &amp; Batch Executor" styleClass="title"/>
+
+            <Separator/>
+
+            <!-- Connection Settings -->
+            <Label text="Database Connection" styleClass="section-header"/>
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" prefWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="150" prefWidth="150"/>
+                </columnConstraints>
+
+                <Label text="Connection String:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="connectionStringField"
+                           promptText="jdbc:sqlserver://localhost:1433;databaseName=mydb"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Button fx:id="testConnectionButton" text="Test Connection"
+                        onAction="#handleTestConnection"
+                        GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+                <Label text="Username:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="usernameField" promptText="Database username"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Password:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="passwordField" promptText="Database password"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Query Timeout (s):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Spinner fx:id="queryTimeoutSpinner" editable="true"
+                         GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+
+            <!-- Script Directory -->
+            <Label text="Script Directory" styleClass="section-header"/>
+            <HBox spacing="10">
+                <TextField fx:id="scriptDirectoryField"
+                           promptText="Select directory containing SQL scripts"
+                           HBox.hgrow="ALWAYS"/>
+                <Button fx:id="browseButton" text="Browse..." onAction="#handleBrowse"/>
+                <Button fx:id="discoverButton" text="Discover Scripts" onAction="#handleDiscover"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Scripts">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Discovered SQL Scripts"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="executeButton" text="Execute All Scripts"
+                                onAction="#handleExecute" styleClass="primary-button"/>
+                    </HBox>
+
+                    <TableView fx:id="scriptsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="orderColumn" text="Order" prefWidth="60"/>
+                            <TableColumn fx:id="fileNameColumn" text="File Name" prefWidth="300"/>
+                            <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="400"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="Execution Results">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Execution Results"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="exportJsonButton" text="Export JSON"
+                                onAction="#handleExportJson"/>
+                        <Button fx:id="exportXmlButton" text="Export XML"
+                                onAction="#handleExportXml"/>
+                    </HBox>
+
+                    <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="resultScriptColumn" text="Script" prefWidth="200"/>
+                            <TableColumn fx:id="resultStatusColumn" text="Status" prefWidth="100"/>
+                            <TableColumn fx:id="resultDurationColumn" text="Duration" prefWidth="100"/>
+                            <TableColumn fx:id="resultRowsColumn" text="Rows Affected" prefWidth="100"/>
+                            <TableColumn fx:id="resultErrorColumn" text="Error Message" prefWidth="400"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="Log">
+                <VBox>
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+
+                    <Label text="Execution Log"/>
+                    <TextArea fx:id="logArea" editable="false" wrapText="true"
+                              VBox.vgrow="ALWAYS" styleClass="log-area"/>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <VBox spacing="5" styleClass="footer-section">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+
+            <ProgressBar fx:id="progressBar" progress="0" maxWidth="Infinity"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Status:"/>
+                <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>
